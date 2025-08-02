@@ -15,7 +15,7 @@ const Expense = () => {
     useUser();
     const navigate = useNavigate();
     const [expenseData, setExpenseData] = useState([]);
-    const [categories, setCategories] = useState([]); // New state for expense categories
+    const [categories, setCategories] = useState([]);
     const [loading, setLoading] = useState(false);
     const [openAddExpenseModal, setOpenAddExpenseModal] = useState(false);
     const [openDeleteAlert, setOpenDeleteAlert] = useState({
@@ -23,9 +23,8 @@ const Expense = () => {
         data: null,
     });
 
-    // Get All Expense Details
     const fetchExpenseDetails = async () => {
-        if (loading) return; // Prevent multiple fetches if already loading
+        if (loading) return; 
 
         setLoading(true);
 
@@ -45,11 +44,10 @@ const Expense = () => {
         }
     };
 
-    // New: Fetch Expense Categories
     const fetchExpenseCategories = async () => {
         try {
             const response = await axiosConfig.get(
-                API_ENDPOINTS.CATEGORY_BY_TYPE("expense") // Fetch categories of type 'expense'
+                API_ENDPOINTS.CATEGORY_BY_TYPE("expense") 
             );
             if (response.data) {
                 setCategories(response.data);
@@ -60,18 +58,15 @@ const Expense = () => {
         }
     };
 
-
-    // Handle Add Expense
     const handleAddExpense = async (expense) => {
-        const { name, categoryId, amount, date, icon } = expense; // Changed 'category' to 'categoryId'
+        const { name, categoryId, amount, date, icon } = expense; 
 
         if (!name.trim()) {
             toast.error("Name is required.");
             return;
         }
 
-        // Validation Checks
-        if (!categoryId) { // Validate categoryId now
+        if (!categoryId) { 
             toast.error("Category is required.");
             return;
         }
@@ -95,15 +90,15 @@ const Expense = () => {
         try {
             await axiosConfig.post(API_ENDPOINTS.ADD_EXPENSE, {
                 name,
-                categoryId, // Pass categoryId to the API
-                amount: Number(amount), // Ensure amount is a number
+                categoryId, 
+                amount: Number(amount), 
                 date,
                 icon,
             });
 
             setOpenAddExpenseModal(false);
             toast.success("Expense added successfully");
-            fetchExpenseDetails(); // Refresh expense list
+            fetchExpenseDetails(); 
             fetchExpenseCategories();
         } catch (error) {
             console.error(
@@ -114,7 +109,6 @@ const Expense = () => {
         }
     };
 
-    // Delete Expense
     const deleteExpense = async (id) => {
         try {
             await axiosConfig.delete(API_ENDPOINTS.DELETE_EXPENSE(id));
@@ -134,24 +128,22 @@ const Expense = () => {
     const handleDownloadExpenseDetails = async () => {
         try {
             const response = await axiosConfig.get(
-                API_ENDPOINTS.EXPENSE_EXCEL_DOWNLOAD, // Ensure this path is correct, e.g., "/download/income"
+                API_ENDPOINTS.EXPENSE_EXCEL_DOWNLOAD, 
                 {
-                    responseType: "blob", // Important: tells Axios to expect binary data
+                    responseType: "blob", 
                 }
             );
 
-            // Extract filename from Content-Disposition header, or use a default
-            let filename = "expense_details.xlsx"; // Default filename
+            let filename = "expense_details.xlsx"; 
 
-            // Create a URL for the blob
             const url = window.URL.createObjectURL(new Blob([response.data]));
             const link = document.createElement("a");
             link.href = url;
-            link.setAttribute("download", filename); // Use the extracted or default filename
+            link.setAttribute("download", filename); 
             document.body.appendChild(link);
-            link.click(); // Programmatically click the link to trigger download
-            link.parentNode.removeChild(link); // Clean up the link element
-            window.URL.revokeObjectURL(url); // Release the object URL
+            link.click(); 
+            link.parentNode.removeChild(link); 
+            window.URL.revokeObjectURL(url); 
 
             toast.success("Expense details downloaded successfully!");
         } catch (error) {
@@ -174,7 +166,7 @@ const Expense = () => {
 
     useEffect(() => {
         fetchExpenseDetails();
-        fetchExpenseCategories(); // Fetch categories when component mounts
+        fetchExpenseCategories(); 
     }, []);
 
     return (
@@ -202,10 +194,9 @@ const Expense = () => {
                         onClose={() => setOpenAddExpenseModal(false)}
                         title="Add Expense"
                     >
-                        {/* Pass the fetched expense categories to the AddExpenseForm */}
                         <AddExpenseForm
                             onAddExpense={handleAddExpense}
-                            categories={categories} // Pass categories here
+                            categories={categories} 
                         />
                     </Modal>
 

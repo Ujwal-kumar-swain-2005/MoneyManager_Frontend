@@ -23,8 +23,6 @@ const Income = () => {
         show: false,
         data: null,
     });
-
-    // Fetch income details from the API
     const fetchIncomeDetails = async () => {
         if (loading) return;
 
@@ -43,7 +41,6 @@ const Income = () => {
         }
     }
 
-    // Fetch categories for income
     const fetchIncomeCategories = async () => {
         try {
             const response = await axiosConfig.get(API_ENDPOINTS.CATEGORY_BY_TYPE("income"));
@@ -57,11 +54,9 @@ const Income = () => {
         }
     }
 
-    //save the income details
     const handleAddIncome = async (income) => {
         const {name, amount, date, icon, categoryId} = income;
 
-        //validation
         if (!name.trim()) {
             toast.error("Please enter a name");
             return;

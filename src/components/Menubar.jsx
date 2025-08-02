@@ -12,20 +12,15 @@ const Menubar = ({ activeMenu }) => {
     const { clearUser, user } = useContext(AppContext);
     const navigate = useNavigate();
 
-    // Handle click outside to close dropdown
     useEffect(() => {
         const handleClickOutside = (event) => {
             if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
                 setShowDropdown(false);
             }
         };
-
-        // Add event listener when dropdown is open
         if (showDropdown) {
             document.addEventListener("mousedown", handleClickOutside);
         }
-
-        // Cleanup event listener
         return () => {
             document.removeEventListener("mousedown", handleClickOutside);
         };
@@ -44,7 +39,7 @@ const Menubar = ({ activeMenu }) => {
 
     return (
         <div className="flex items-center justify-between gap-5 bg-white border border-b border-gray-200/50 backdrop-blur-[2px] py-4 px-4 sm:px-7 sticky top-0 z-30">
-            {/* Left side - Menu button and title */}
+           
             <div className="flex items-center gap-5">
                 <button
                     className="block lg:hidden text-black hover:bg-gray-100 p-1 rounded transition-colors"
@@ -65,7 +60,6 @@ const Menubar = ({ activeMenu }) => {
                 </div>
             </div>
 
-            {/* Right side - Avatar dropdown */}
             <div className="relative" ref={dropdownRef}>
                 <button
                     onClick={toggleDropdown}
@@ -76,10 +70,9 @@ const Menubar = ({ activeMenu }) => {
                     <img src={user?.profileImageUrl} alt="profile" className="w-10 h-10 rounded-full"/>
                 </button>
 
-                {/* Dropdown Menu */}
                 {showDropdown && (
                     <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50">
-                        {/* User info section (optional) */}
+                        
                         <div className="px-4 py-3 border-b border-gray-100">
                             <div className="flex items-center gap-3">
                                 <div className="flex items-center justify-center w-8 h-8 bg-gray-100 rounded-full">
@@ -102,7 +95,6 @@ const Menubar = ({ activeMenu }) => {
                             </div>
                         </div>
 
-                        {/* Dropdown options */}
                         <div className="py-1">
                             <button
                                 onClick={handleLogout}
@@ -117,7 +109,6 @@ const Menubar = ({ activeMenu }) => {
                 )}
             </div>
 
-            {/* Mobile side menu */}
             {openSideMenu && (
                 <div className="fixed top-[73px] left-0 right-0 bg-white border-b border-gray-200 lg:hidden z-20">
                     <Sidebar activeMenu={activeMenu} />

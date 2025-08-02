@@ -23,14 +23,28 @@ const Category = () => {
         setLoading(true);
 
         try {
+            // Debug: Check if token exists
+            const token = localStorage.getItem('token');
+            console.log('Token exists:', !!token);
+            console.log('Making request to:', API_ENDPOINTS.GET_ALL_CATEGORIES);
+            
             const response = await axiosConfig.get(API_ENDPOINTS.GET_ALL_CATEGORIES);
             if (response.status === 200) {
-                console.log('categories',response.data);
+                console.log('categories', response.data);
                 setCategoryData(response.data);
             }
-        }catch(error) {
-            console.error('Something went wrong. Please try again.', error);
-            toast.error(error.message);
+        } catch(error) {
+            console.error('Full error:', error);
+            console.error('Error status:', error.response?.status);
+            console.error('Error data:', error.response?.data);
+            
+            if (error.response?.status === 401) {
+                toast.error("Authentication failed. Please login again.");
+                localStorage.removeItem('token');
+                window.location.href = '/login';
+            } else {
+                toast.error(error.response?.data?.message || error.message || 'Failed to fetch categories');
+            }
         } finally {
             setLoading(false);
         }
@@ -47,8 +61,6 @@ const Category = () => {
             toast.error("Category Name is required");
             return;
         }
-
-        //check if the category already exists
         const isDuplicate = categoryData.some((category) => {
             return category.name.toLowerCase() === name.trim().toLowerCase();
         })
@@ -65,9 +77,15 @@ const Category = () => {
                 setOpenAddCategoryModal(false);
                 fetchCategoryDetails();
             }
-        }catch (error) {
+        } catch (error) {
             console.error('Error adding category:', error);
-            toast.error(error.response?.data?.message || "Failed to add category.");
+            if (error.response?.status === 401) {
+                toast.error("Authentication failed. Please login again.");
+                localStorage.removeItem('token');
+                window.location.href = '/login';
+            } else {
+                toast.error(error.response?.data?.message || "Failed to add category.");
+            }
         }
     }
 
@@ -94,16 +112,22 @@ const Category = () => {
             setSelectedCategory(null);
             toast.success("Category updated successfully");
             fetchCategoryDetails();
-        }catch(error) {
+        } catch(error) {
             console.error('Error updating category:', error.response?.data?.message || error.message);
-            toast.error(error.response?.data?.message || "Failed to update category.");
+            if (error.response?.status === 401) {
+                toast.error("Authentication failed. Please login again.");
+                localStorage.removeItem('token');
+                window.location.href = '/login';
+            } else {
+                toast.error(error.response?.data?.message || "Failed to update category.");
+            }
         }
     }
 
     return (
         <Dashboard activeMenu="Category">
             <div className="my-5 mx-auto">
-                {/* Add button to add category*/}
+                
                 <div className="flex justify-between items-center mb-5">
                     <h2 className="text-2xl font-semibold">All Categories</h2>
                     <button
@@ -114,10 +138,12 @@ const Category = () => {
                     </button>
                 </div>
 
-                {/* Category list */}
-                <CategoryList categories={categoryData} onEditCategory={handleEditCategory} />
+                {loading ? (
+                    <div className="text-center">Loading categories...</div>
+                ) : (
+                    <CategoryList categories={categoryData} onEditCategory={handleEditCategory} />
+                )}
 
-                {/* Adding category modal*/}
                 <Modal
                     isOpen={openAddCategoryModal}
                     onClose={() => setOpenAddCategoryModal(false)}
@@ -125,7 +151,7 @@ const Category = () => {
                 >
                     <AddCategoryForm onAddCategory={handleAddCategory}/>
                 </Modal>
-                {/* Updating category modal*/}
+                
                 <Modal
                     onClose={() =>{
                         setOpenEditCategoryModal(false);

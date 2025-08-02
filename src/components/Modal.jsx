@@ -10,9 +10,9 @@ const Modal = ({ isOpen, onClose, children, title }) => {
       backdrop-blur-sm"
         >
             <div className="relative p-4 w-full max-w-2xl max-h-[90vh]">
-                {/* Modal header */}
+             
                 <div className="relative bg-white rounded-xl shadow-2xl border border-gray-100">
-                    {/* Modal content */}
+                   
                     <div className="flex items-center justify-between p-5 md:p-6 border-b border-gray-100 rounded-t-xl">
                         <h3 className="text-xl font-semibold text-gray-800">
                             {title}
@@ -26,8 +26,6 @@ const Modal = ({ isOpen, onClose, children, title }) => {
                             <X className="w-4 h-4" />
                         </button>
                     </div>
-
-                    {/*Modal body*/}
                     <div className="p-5 md:p-6 text-gray-700">
                         {children}
                     </div>

@@ -7,7 +7,6 @@ const CategoryList = ({categories, onEditCategory}) => {
                 <h4 className="text-lg font-semibold">Category Sources</h4>
             </div>
 
-            {/* Category list */}
             {categories.length === 0 ? (
                 <p className="text-gray-500">
                     No categories added yet. Add some to get started!
@@ -18,7 +17,7 @@ const CategoryList = ({categories, onEditCategory}) => {
                         <div
                             key={category.id}
                             className="group relative flex items-center gap-4 p-3 rounded-lg hover:bg-gray-100/60">
-                            {/* Icon/Emoji disply*/}
+                          
                             <div className="w-12 h-12 flex items-center justify-center text-xl text-gray-800 bg-gray-100 rounded-full">
                                 {category.icon ? (
                                     <span className="text-2xl">
@@ -30,9 +29,8 @@ const CategoryList = ({categories, onEditCategory}) => {
                             </div>
 
 
-                            {/* Category Details*/}
                             <div className="flex-1 flex items-center justify-between">
-                                {/* Category name and type*/}
+                              
                                 <div>
                                     <p className="text-sm text-gray-700 font-medium">
                                         {category.name}
@@ -41,7 +39,7 @@ const CategoryList = ({categories, onEditCategory}) => {
                                         {category.type}
                                     </p>
                                 </div>
-                                {/* Action buttons*/}
+                               
                                 <div className="flex items-center gap-2">
                                     <button
                                         onClick={() => onEditCategory(category)}

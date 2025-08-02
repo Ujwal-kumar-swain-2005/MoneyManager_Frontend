@@ -68,20 +68,18 @@ const Home = () => {
                         />
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-                        {/* Recent transactions */}
+                       
                         <RecentTransactions
                             transactions={dashboardData?.recentTransactions}
                             onMore={() => navigate("/expense")}
                         />
 
-                        {/* finance overview chart */}
                         <FinanceOverview
                             totalBalance={dashboardData?.totalBalance || 0}
                             totalIncome={dashboardData?.totalIncome || 0}
                             totalExpense={dashboardData?.totalExpense || 0}
                         />
 
-                        {/* Expense transactions */}
                         <Transactions
                             transactions={dashboardData?.recent5Expenses || []}
                             onMore={() => navigate("/expense")}
@@ -89,7 +87,6 @@ const Home = () => {
                             title="Recent Expenses"
                         />
 
-                        {/* Income transactions */}
                         <Transactions
                             transactions={dashboardData?.recent5Incomes || []}
                             onMore={() => navigate("/income")}

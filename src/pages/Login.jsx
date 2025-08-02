@@ -21,7 +21,7 @@ const Login = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         setIsLoading(true);
-        //basic validation
+       
         if (!validateEmail(email)) {
             setError("Please enter valid email address");
             setIsLoading(false);
@@ -35,8 +35,6 @@ const Login = () => {
         }
 
         setError("");
-
-        //LOGIN API call
         try {
             const response = await axiosConfig.post(API_ENDPOINTS.LOGIN, {
                 email,
@@ -65,7 +63,7 @@ const Login = () => {
         <div className="h-screen w-full flex flex-col">
             <Header />
             <div className="flex-grow w-full relative flex items-center justify-center overflow-hidden">
-                {/* Background image with blur*/}
+                
                 <img src={assets.login_bg} alt="Background" className="absolute inset-0 w-full h-full object-cover filter blur-sm" />
 
                 <div className="relative z-10 w-full max-w-md px-6">

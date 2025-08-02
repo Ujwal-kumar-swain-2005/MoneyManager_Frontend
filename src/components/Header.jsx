@@ -22,7 +22,6 @@ const Header = () => {
                         <span className="text-lg font-bold text-black truncate">Money Manager</span>
                     </div>
 
-                    {/* Desktop Navigation */}
                     <nav className="hidden lg:flex items-center space-x-8">
                         {navLinks.map((link) => (
                             <Link to={link.to} key={link.name} href={link.href} className="text-gray-600 hover:text-purple-600 transition-colors">
@@ -30,8 +29,6 @@ const Header = () => {
                             </Link>
                         ))}
                     </nav>
-
-                    {/* Action Buttons & Hamburger Menu */}
                     <div className="flex items-center space-x-4">
                         <div className="hidden sm:flex items-center space-x-4">
                             <Link to="/login" className="text-gray-600 hover:text-purple-600 transition-colors">

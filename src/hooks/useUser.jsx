@@ -9,6 +9,14 @@ export const useUser = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
+    
+        const token = localStorage.getItem('token');
+        if (!token) {
+            clearUser();
+            navigate("/login");
+            return;
+        }
+
         if (user) {
             return;
         }
@@ -23,9 +31,11 @@ export const useUser = () => {
                     setUser(response.data);
                 }
 
-            }catch (error) {
+            } catch (error) {
                 console.log("Failed to fetch the user info", error);
                 if (isMounted) {
+                
+                    localStorage.removeItem('token');
                     clearUser();
                     navigate("/login");
                 }
@@ -39,4 +49,5 @@ export const useUser = () => {
         }
     }, [user, setUser, clearUser, navigate]);
 
+    return { user };
 }
